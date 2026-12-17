@@ -1,5 +1,6 @@
 package com.example.myfirstandroidproject.activity
 
+import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.example.myfirstandroidproject.databinding.ActivityMainBinding
@@ -7,15 +8,22 @@ import com.example.myfirstandroidproject.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
 
     private val TAG = "MainActivity:"
-    var binding: ActivityMainBinding? = null
+    private lateinit var sharedPreferences: SharedPreferences
+    lateinit  var binding: ActivityMainBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding?.root)
-        binding?.txtText?.text = "Hello world"
+        setContentView(binding.root)
+        sharedPreferences = getSharedPreferences("MyPrefs", MODE_PRIVATE)
+        val emailSharePreference = sharedPreferences.getString("email", "")
+       // binding?.txtText?.text = email
 
-        binding?.btnClick?.setOnClickListener {
-            binding?.txtText?.text = "Clicked"
+
+       // val email = intent.getStringExtra("email")
+        binding.txtText.text = emailSharePreference
+
+        binding.btnClick.setOnClickListener {
+            binding.txtText.text = "Clicked"
         }
         main()
     }
